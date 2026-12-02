@@ -4,21 +4,8 @@ networks:
     driver: bridge
 
 services:
-#  nginx:
-#    container_name: nginx
-#    build:
-#      context: .
-#      dockerfile: ./docker/prod/Nginx/Dockerfile
-#    restart: unless-stopped
-#    networks:
-#      - soulwarm
-#    ports:
-#      - '80:80'
-#    volumes:
-#      - ./:/app
-
   angie:
-    image: docker.angie.software/angie:1.11.4-minimal
+    image: docker.angie.software/angie:1.12.6-minimal
     container_name: angie
     restart: unless-stopped
     networks:
