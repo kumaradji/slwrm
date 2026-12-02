@@ -10,9 +10,9 @@
 cp backend/.env.dev.example backend/.env
 ```
 
-2. Впишите SECRET_KEY:
+2. Сгенерируйте SECRET_KEY:
 ```
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+sed -i "s|^SECRET_KEY=.*|SECRET_KEY=$(openssl rand -hex 32)|" backend/.env
 ```
 
 3. Поднимите контейнеры:
