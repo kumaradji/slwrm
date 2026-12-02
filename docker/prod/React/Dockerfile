@@ -1,22 +1,23 @@
-### Node.js ###
-FROM node:20-alpine AS builder
+### Builder ###
+FROM node:24-alpine AS builder
 
-# Установка рабочей директории
 WORKDIR /app/frontend
 
-# Копируем package для установки зависимостей
-COPY ./frontend/package.json .
+COPY ./frontend/package*.json ./
+RUN npm ci
 
-RUN npm install
-
-# Копируем весь проект
-COPY ./frontend .
-
-# Собираем билд
+COPY ./frontend ./
 RUN npm run build
 
-FROM node:20-alpine
+### Runtime ###
+FROM node:24-alpine
 
 RUN npm install -g serve
 
 WORKDIR /app/frontend
+
+COPY --from=builder /app/frontend/build ./build
+
+EXPOSE 3000
+
+CMD ["serve", "-s", "build", "-l", "3000"]
