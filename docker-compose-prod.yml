@@ -3,6 +3,11 @@ networks:
     name: soulwarm
     driver: bridge
 
+volumes:
+  angie_certs:
+  angie_logs:
+  postgres_data:
+
 services:
   angie:
     image: docker.angie.software/angie:1.12.6-minimal
@@ -27,9 +32,6 @@ services:
     restart: unless-stopped
     networks:
       - soulwarm
-    volumes:
-      - ./frontend:/app/frontend
-    command: serve -s build -l 3000
 
   django:
     container_name: django
@@ -43,7 +45,14 @@ services:
       - ./backend:/app/backend
     env_file:
       - ./backend/.env
-    command: gunicorn soulwarm.wsgi:application --bind 0.0.0.0:8000
+    command: >
+      gunicorn soulwarm.wsgi:application
+      --bind 0.0.0.0:8000
+      --workers 3
+      --threads 2
+      --timeout 60
+      --access-logfile -
+      --error-logfile -
 
   db:
     container_name: db
@@ -52,12 +61,8 @@ services:
     networks:
       - soulwarm
     volumes:
-      - /var/lib/postgresql/data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     environment:
       - POSTGRES_DB=soulwarm
       - POSTGRES_USER=kumaradji
       - POSTGRES_PASSWORD=secret
-
-volumes:
-  angie_certs:
-  angie_logs:
