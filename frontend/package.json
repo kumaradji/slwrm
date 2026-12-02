@@ -3,6 +3,10 @@
   "homepage": "https://koltsovaecoprint.ru",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "^24.22.1"
+  },
+  "engine-strict": true,
   "dependencies": {
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
