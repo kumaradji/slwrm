@@ -24,15 +24,6 @@ services:
      - angie_certs:/etc/angie/certs
      - angie_logs:/var/log/angie
 
-  react:
-    container_name: react
-    build:
-      context: .
-      dockerfile: ./docker/prod/React/Dockerfile
-    restart: unless-stopped
-    networks:
-      - soulwarm
-
   django:
     container_name: django
     build:
