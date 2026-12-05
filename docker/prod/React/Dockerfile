@@ -17,6 +17,7 @@ RUN npm install -g serve
 WORKDIR /app/frontend
 
 COPY --from=builder /app/frontend/build ./build
+COPY --from=builder /app/frontend/public/videos ./build/videos
 
 EXPOSE 3000
 

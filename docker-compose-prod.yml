@@ -32,8 +32,6 @@ services:
     restart: unless-stopped
     networks:
       - soulwarm
-    volumes:
-      - ./frontend:/app/frontend
 
   django:
     container_name: django
