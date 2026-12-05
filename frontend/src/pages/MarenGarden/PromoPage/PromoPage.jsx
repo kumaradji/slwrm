@@ -53,7 +53,7 @@ const PromoPage = () => {
   const handleAddToCart = async () => {
     if (!user) {
       // Если пользователь не авторизован, перенаправляем на страницу входа
-      navigate('/login');
+      navigate('/auth');
       return;
     }
 
