@@ -72,12 +72,12 @@ const ShopPage = () => {
   // Фильтрация мастер-классов на основе групп пользователя
   if (isLoggedIn && userGroups.length > 0) {
     filteredProducts = filteredProducts.filter(product => {
-      // ID 43 - "Цветной фон" (требует группу VIP)
-      if (product.id === 43 && userGroups.includes('VIP')) {
+      // ID 78 - "Цветной фон" (требует группу VIP)
+      if (product.id === 78 && userGroups.includes('VIP')) {
         return false; // Скрываем, так как пользователь уже в группе VIP
       }
-      // ID 78 - "Графика" (требует группу VIP_2)
-      if (product.id === 78 && userGroups.includes('VIP2')) {
+      // ID 79 - "Графика" (требует группу VIP_2)
+      if (product.id === 79 && userGroups.includes('VIP2')) {
         return false; // Скрываем, так как пользователь уже в группе VIP2
       }
       return true;
