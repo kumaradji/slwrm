@@ -63,7 +63,7 @@ const GraphicaPromoPage = () => {
   const handleAddToCart = async () => {
     if (!user) {
       // Если пользователь не авторизован, перенаправляем на страницу авторизации
-      navigate('/auth');
+      navigate('/auth'); // Используем /auth
       return;
     }
 
